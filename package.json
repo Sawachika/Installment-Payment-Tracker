@@ -1,0 +1,47 @@
+{
+  "name": "Sawachika-github-io",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "dayjs": "^1.11.23",
+    "nuxt": "^4.5.2",
+    "vue": "^3.5.43",
+    "vue-router": "^5.3.1"
+  },
+  "devDependencies": {
+    "@element-plus/nuxt": "^1.1.5",
+    "@nuxt/eslint": "1.17.0",
+    "@nuxt/icon": "^2.5.1",
+    "@nuxt/test-utils": "^4.4.0",
+    "@nuxtjs/stylelint-module": "^5.2.1",
+    "@stylistic/eslint-plugin": "^5.10.0",
+    "@unocss/extractor-pug": "^66.10.5",
+    "@unocss/nuxt": "^66.10.5",
+    "@unocss/transformer-directives": "^66.10.5",
+    "@unocss/transformer-variant-group": "^66.10.5",
+    "@vue/language-plugin-pug": "^3.3.12",
+    "@vue/test-utils": "^2.5.1",
+    "element-plus": "^2.14.7",
+    "eslint": "^10.12.0",
+    "happy-dom": "^21.0.4",
+    "playwright-core": "^1.65.0",
+    "pug": "^3.0.4",
+    "stylelint": "^17.16.0",
+    "stylelint-config-idiomatic-order": "^10.0.0",
+    "stylelint-config-standard": "^40.0.0",
+    "stylelint-stylus": "^1.0.0",
+    "stylus": "^0.64.0",
+    "typescript": "^7.0.2",
+    "unocss": "^66.10.5",
+    "vitest": "^5.1.0",
+    "vue-tsc": "^3.3.12"
+  }
+}
