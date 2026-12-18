@@ -1,5 +1,4 @@
 <template lang="pug">
-  Header
-  main.p-4
+  main
     slot
 </template>

@@ -1,39 +1,28 @@
-# Nuxt Minimal Starter
+# Installment Payment Tracker MVP
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+專案與員工分期款項紀錄整理小工具（Nuxt 4 + Element Plus + UnoCSS 前端 MVP）。
 
-## Setup
+## 1. 啟動方式
+- 安裝依賴：`pnpm install`（或對應套件管理工具）
+- 啟動開發伺服器：`pnpm run dev`
 
-Make sure to install dependencies:
-
-```bash
-# pnpm
-pnpm install
+- 或是本機啟動一個靜態伺服器：
+```
+pnpm generate
+pnpx serve .output/public
 ```
 
-## Development Server
+## 2. 模擬範圍與資料說明
+- **資料來源**：內建虛構初始資料於 `composables/usePayments.ts`，僅存在瀏覽器記憶體狀態，重新整理頁面會回到初始狀態。
+- **模擬 API**：`addPayment` 透過 `setTimeout` 模擬非同步請求延遲（600ms），並可由介面開關控制是否模擬失敗。
+- **刻意未實作**：Excel/CSV 匯入匯出、正式資料庫與後端 API、登入驗證與多角色權限、完整會計與稅務功能。
 
-Start the development server on `http://localhost:3000`:
+## 3. 驗收測試步驟
+### 正常流程（新增並即時彙整）
+1. 在「新增分期款項紀錄」表單填入虛構資料（例如：`Project Apollo`、`QA Lee`、`第 2 期（驗收款）`、`2026-12-18`、`15000`、狀態選「已付款」）。
+2. 點擊「送出款項」，觀察按鈕進入載入狀態（約 0.6 秒）。
+3. 確認出現成功提示、表單欄位重設，且「即時累計彙整」與「分期款項明細」立即更新；切換「依員工」與專案篩選下拉選單確認連動正常。
 
-```bash
-# pnpm
-pnpm dev
-```
-
-## Production
-
-Build the application for production:
-
-```bash
-# pnpm
-pnpm build
-```
-
-Locally preview production build:
-
-```bash
-# pnpm
-pnpm preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+### 異常流程（表單驗證＋模擬 API 失敗與重試復原）
+1. **表單驗證**：將「員工化名」留空或將「金額」設為 `0` 或負數後點擊送出，確認出現驗證錯誤提示且不會寫入明細。
+2. **模擬失敗與復原**：開啟右上角「模擬 API 失敗」開關，填入有效資料並點擊送出；確認顯示錯誤提示與紅色警示橫幅，且原輸入內容保留。接著關閉「模擬 API 失敗」開關並點擊「重新送出」，確認成功寫入並恢復正常。
